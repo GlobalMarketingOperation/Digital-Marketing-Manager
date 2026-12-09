@@ -296,7 +296,7 @@ I agree that my email is used only for this prize draw.
 /* Power Automate connection */
 
 const FLOW_URL =
-"https://0458ee4aa906e0628640d9914f2d48.4c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/22/workflows/081f85ca0e364b168f2de703448706e8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R_qJqC4FXqUkuK5IQu5XNWUeFb-qfhmhuXQEY59lDfw";
+"https://0458ee4aa906e0628640d9914f2d48.4c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/05/workflows/ecd9e16dddfe4cb28cec11c2705c9a1b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YGFtWY2vntTWYSE2Mx-XGVaYVH9lI1g9NhwIMBDCaq8";
 
 /* Learning journey sections */
 
@@ -311,3 +311,440 @@ const sessionNames = {
 
 /* Updated Digital Marketing Manager learning path */
 
+const courses = [
+
+{
+ id:1,
+ session:"foundations",
+ name:"Marketing Fundamentals",
+ desc:"Build the foundation for selecting target audiences, defining value propositions and delivering relevant, consistent messages.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up-Marketing-Fundamentals.aspx"
+},
+
+{
+ id:2,
+ session:"foundations",
+ name:"Product Management Domain Page",
+ desc:"Explore product management and how to build offers around customer needs.",
+ url:"https://share.lighting.com/teams/ProductManagementCoE/SitePages/Value-Proposition-Creation.aspx?csf=1&web=1&e=rGN33g&CID=28562532-3f07-4369-aece-48ca1b273431"
+},
+
+{
+ id:3,
+ session:"foundations",
+ name:"Power-Up: Search - SEO Basic",
+ desc:"Learn keyword research, content optimization and SEO performance reporting.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up%20Search%20-%20SEO%20Basic.aspx"
+},
+
+{
+ id:4,
+ session:"prepare",
+ name:"Power-Up: Market Research in Marketing and Advertising",
+ desc:"Research audiences, markets and competitors to strengthen planning.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up%20Market%20Research%20in%20Marketing%20and%20Advertising.aspx?source=FromArticle"
+},
+
+{
+ id:5,
+ session:"prepare",
+ name:"Agency Management",
+ desc:"Explore agency management resources and ways of working.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up--Agency-Management-Partnership%20Lifecycle%20Best%20Practices.aspx"
+},
+
+{
+ id:6,
+ session:"brief",
+ name:"Power-Up: Content House - Briefs with Impact",
+ desc:"Create clear, inspiring creative briefs with focused objectives and direction.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up%20Content%20House%20-%20Briefs%20with%20Impact.aspx"
+},
+
+{
+ id:7,
+ session:"build",
+ name:"Power-Up: DMS - Introduction to DMS",
+ desc:"Learn what Digital Marketing Support offers and how to request services.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up%20Introduction%20to%20DMS.aspx"
+},
+
+{
+ id:8,
+ session:"build",
+ name:"Product Content Management Domain",
+ desc:"Explore product content management resources and asset management.",
+ url:"https://share.lighting.com/teams/MCMHub/SitePages/SAL-Training-Portal-Introduction.aspx"
+},
+
+{
+ id:9,
+ session:"activate",
+ name:"CRM & Personalization",
+ desc:"Explore CRM and personalization learning resources.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/CRM%20&%20Personalization%20-%20Domain%20page.aspx?csf=1&web=1&e=TQBg0k"
+},
+
+{
+ id:10,
+ session:"activate",
+ name:"Social Media Domain",
+ desc:"Explore practical social media learning, tips and workflows.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up--Quick-Social-Media-Bites.aspx"
+},
+
+{
+ id:11,
+ session:"learn",
+ name:"Insights & Analytics Domain",
+ desc:"Learn to use analytics tools, dashboards and campaign insights.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Power-Up%20Insights%20%26%20Analytics%20-%20Adverity%20for%20Business%20users.aspx"
+},
+
+{
+ id:12,
+ session:"learn",
+ name:"Marketing Effectiveness",
+ desc:"Explore how to connect marketing activities with measurable business outcomes.",
+ url:"https://share.lighting.com/teams/GlobalBrandMarketing/Power-Up/SitePages/Marketing%20Effectiveness%20-%20Domain%20page.aspx?csf=1&web=1&e=DlGLaQ"
+}
+
+];
+
+/* Course display */
+
+const courseGrid = document.getElementById("courseGrid");
+
+function getCompletedCourses() {
+
+ return courses.filter(
+  c => localStorage.getItem("course_" + c.id) === "completed"
+ );
+
+}
+
+function createCourses() {
+
+ courseGrid.replaceChildren();
+
+ let lastSession = "";
+
+ courses.forEach(course => {
+
+  if(course.session !== lastSession) {
+
+   const title = document.createElement("div");
+
+   title.className = "path-title " + course.session;
+
+   title.textContent = sessionNames[course.session];
+
+   courseGrid.appendChild(title);
+
+   lastSession = course.session;
+
+  }
+
+  const completed =
+   localStorage.getItem("course_" + course.id) === "completed";
+
+  const card = document.createElement("div");
+
+  card.className =
+   "course-card " +
+   course.session +
+   (completed ? " completed" : "");
+
+  const heading = document.createElement("div");
+
+  heading.textContent =
+   (completed ? "✅ " : "⬜ ") +
+   course.id + ". " + course.name;
+
+  card.appendChild(heading);
+
+  const desc = document.createElement("div");
+
+  desc.className = "course-desc";
+
+  desc.textContent = course.desc;
+
+  card.appendChild(desc);
+
+  const actions = document.createElement("div");
+
+  actions.className = "actions";
+
+  /* Start course button */
+
+  const start = document.createElement("button");
+
+  start.type = "button";
+
+  start.textContent =
+   course.url ? "Start Course" : "Link to be added";
+
+  start.disabled = !course.url;
+
+  if(course.url) {
+
+   start.addEventListener("click", () => {
+
+    window.open(course.url, "_blank", "noopener");
+
+   });
+
+  }
+
+  actions.appendChild(start);
+
+  /* Complete / Undo */
+
+  const toggle = document.createElement("button");
+
+  toggle.type = "button";
+
+  toggle.textContent =
+   completed ? "↩ Undo" : "Mark Complete";
+
+  if(completed) {
+   toggle.className = "undo-btn";
+  }
+
+  toggle.addEventListener("click", () => {
+
+   if(completed) {
+
+    localStorage.removeItem("course_" + course.id);
+
+   } else {
+
+    localStorage.setItem(
+     "course_" + course.id,
+     "completed"
+    );
+
+   }
+
+   createCourses();
+
+  });
+
+  actions.appendChild(toggle);
+
+  if(completed) {
+
+   const label = document.createElement("div");
+
+   label.className = "completed-label";
+
+   label.textContent = "Completed";
+
+   actions.appendChild(label);
+
+  }
+
+  card.appendChild(actions);
+
+  courseGrid.appendChild(card);
+
+ });
+
+ updateProgress();
+
+ updateGiveawayState();
+
+}
+
+/* Progress tracking */
+
+function updateProgress() {
+
+ const completed = getCompletedCourses().length;
+
+ const percentage =
+  Math.round(completed / courses.length * 100);
+
+ document.getElementById("progressBar").style.width =
+  percentage + "%";
+
+ document.getElementById("progressText").textContent =
+  "✅ " + completed +
+  " of " + courses.length +
+  " completed (" + percentage + "%)";
+
+}
+
+/* Prize draw activation */
+
+function updateGiveawayState() {
+
+ const hasCompleted =
+  getCompletedCourses().length > 0;
+
+ const button =
+  document.getElementById("giveawayButton");
+
+ const message =
+  document.getElementById("giveawayMessage");
+
+ button.disabled = !hasCompleted;
+
+ if(!hasCompleted) {
+
+  message.className = "giveaway-message";
+
+  message.textContent =
+   "Complete at least one course to unlock the prize draw.";
+
+ } else if(
+  message.textContent.startsWith("Complete at least")
+ ) {
+
+  message.textContent = "";
+
+ }
+
+}
+
+function showGiveawayMessage(text,type) {
+
+ const message =
+  document.getElementById("giveawayMessage");
+
+ message.className =
+  "giveaway-message " + type;
+
+ message.textContent = text;
+
+}
+
+/* Submit prize draw entry */
+
+async function submitGiveaway() {
+
+ const completedCourses = getCompletedCourses();
+
+ const emailInput =
+  document.getElementById("giveawayEmail");
+
+ const consent =
+  document.getElementById("giveawayConsent");
+
+ const button =
+  document.getElementById("giveawayButton");
+
+ const email =
+  emailInput.value.trim().toLowerCase();
+
+ if(completedCourses.length === 0) {
+
+  showGiveawayMessage(
+   "Complete at least one course to join the prize draw.",
+   "error"
+  );
+
+  return;
+
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+  showGiveawayMessage(
+   "Please enter a valid email address.",
+   "error"
+  );
+
+  return;
+
+ }
+
+ if(!consent.checked) {
+
+  showGiveawayMessage(
+   "Please tick the box to agree before joining.",
+   "error"
+  );
+
+  return;
+
+ }
+
+ button.disabled = true;
+
+ try {
+
+  const response = await fetch(FLOW_URL, {
+
+   method:"POST",
+
+   headers:{
+    "Content-Type":"application/json"
+   },
+
+   body:JSON.stringify({
+
+    userEmail:email,
+
+    courseId:completedCourses.length,
+
+    courseName:completedCourses
+     .map(c => c.name)
+     .join("; "),
+
+    status:"Prize Draw Entry"
+
+   })
+
+  });
+
+  if(response.ok) {
+
+   showGiveawayMessage(
+    "🎉 You're in! Good luck in this month's prize draw.",
+    "success"
+   );
+
+   emailInput.value = "";
+
+   consent.checked = false;
+
+  } else {
+
+   console.error(await response.text());
+
+   showGiveawayMessage(
+    "Something went wrong. Please try again later.",
+    "error"
+   );
+
+  }
+
+ } catch(error) {
+
+  console.error(error);
+
+  showGiveawayMessage(
+   "Something went wrong. Please try again later.",
+   "error"
+  );
+
+ } finally {
+
+  button.disabled =
+   getCompletedCourses().length === 0;
+
+ }
+
+}
+
+document
+ .getElementById("giveawayButton")
+ .addEventListener("click",submitGiveaway);
+
+createCourses();
+
+</script>
+
+</body>
+</html>
