@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power-Up Learning Journey</title>
+
+<style>
+body {
+ background:#1F1F1F;
+ color:white;
+ font-family:Segoe UI,sans-serif;
+ margin:0;
+ padding:30px;
+}
+
+h1 { margin-bottom:10px; }
+
+.progress-container {
+ background:#353535;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:10px;
+}
+
+.progress-bar {
+ height:20px;
+ width:0%;
+ background:#43d18d;
+ transition:.3s;
+}
+
+.progress-text {
+ margin-top:10px;
+ margin-bottom:30px;
+}
+
+.course-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+ gap:20px;
+}
+
+.path-title {
+ grid-column:1/-1;
+ justify-self:start;
+ font-size:18px;
+ font-weight:bold;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ padding:8px 18px;
+ border-radius:6px;
+ margin-top:10px;
+ margin-bottom:0;
+}
+
+.course-card {
+ background:#2a2a2a;
+ border-radius:8px;
+ padding:20px;
+ transition:.2s;
+}
+
+.course-card:hover {
+ transform:translateY(-3px);
+}
+
+.course-card.completed {
+ box-shadow:inset 0 0 0 3px #fff;
+}
+
+.course-number {
+ font-weight:bold;
+ margin-right:5px;
+}
+
+.course-desc {
+ margin-top:8px;
+ font-size:14px;
+ line-height:1.4;
+ opacity:.9;
+}
+
+.actions { margin-top:15px; }
+
+button {
+ background:white;
+ border:none;
+ padding:8px 12px;
+ border-radius:6px;
+ cursor:pointer;
+ margin-right:8px;
+}
+
+button:hover { opacity:.9; }
+
+button:disabled {
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.completed-label {
+ font-weight:bold;
+ margin-top:10px;
+}
+
+.undo-btn {
+ background:transparent;
+ color:black;
+ border:1px solid black;
+}
+
+.undo-btn:hover {
+ background:rgba(0,0,0,.1);
+}
+
+/* Learning path colors */
+
+.foundations {
+ background:#d36fd6;
+ color:#fff;
+}
+
+.prepare {
+ background:#000;
+ color:#fff;
+ border:1px solid #555;
+}
+
+.brief {
+ background:#4f8fdc;
+ color:#fff;
+}
+
+.build {
+ background:#dbe8f8;
+ color:#000;
+}
+
+.activate {
+ background:#8fe08a;
+ color:#000;
+}
+
+.learn {
+ background:#4fd34a;
+ color:#000;
+}
+
+.foundations .undo-btn,
+.prepare .undo-btn,
+.brief .undo-btn {
+ color:#fff;
+ border-color:#fff;
+}
+
+.build button:not(.undo-btn) {
+ border:1px solid #9bb3d1;
+}
+
+/* Prize draw */
+
+.giveaway {
+ margin-top:40px;
+ background:#1F1F1F;
+ border:2px solid #43d18d;
+ border-radius:12px;
+ padding:25px;
+ max-width:1200px;
+}
+
+.giveaway h2 {
+ margin-top:0;
+ color:#43d18d;
+}
+
+.giveaway p { line-height:1.5; }
+
+.giveaway .small-print {
+ font-size:13px;
+ color:#bdbdbd;
+}
+
+.email-row {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:15px;
+}
+
+.email-row input[type="email"] {
+ flex:1;
+ min-width:180px;
+ padding:10px;
+ border-radius:6px;
+ border:none;
+ font-size:14px;
+}
+
+.email-row button {
+ background:#43d18d;
+ color:black;
+ font-weight:bold;
+ padding:10px 24px;
+}
+
+.consent {
+ display:flex;
+ gap:8px;
+ align-items:flex-start;
+ margin-top:12px;
+ font-size:13px;
+ color:#bdbdbd;
+}
+
+.giveaway-message {
+ margin-top:12px;
+ font-weight:bold;
+}
+
+.giveaway-message.success { color:#43d18d; }
+.giveaway-message.error { color:#ff6b6b; }
+
+</style>
+</head>
+
+<body>
+
+<h1>🚀 Power-Up Learning Journey</h1>
+
+<p>Digital Marketing Manager</p>
+
+<div class="progress-container">
+ <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-text" id="progressText">
+ 0% Completed
+</div>
+
+<div class="course-grid" id="courseGrid"></div>
+
+<!-- Prize draw section -->
+
+<div class="giveaway" id="giveaway">
+
+<h2>🏎️ Win a Mercedes-AMG PETRONAS F1 Team cap or T-shirt!</h2>
+
+<p>
+Do you want the chance to win a
+<strong>special Mercedes-AMG PETRONAS F1 Team cap or T-shirt</strong>?
+Finish at least one Power-Up course and add your email below.
+</p>
+
+<p class="small-print">
+Please note: by sharing your email, you agree that it will be
+used only to send you information about the prize draw and
+to contact you if you win.
+
+The prize draw takes place once a month.
+</p>
+
+<div class="email-row">
+
+<input
+ type="email"
+ id="giveawayEmail"
+ placeholder="your.name@signify.com"
+ aria-label="Your email"
+>
+
+<button type="button" id="giveawayButton">
+Join the Prize Draw
+</button>
+
+</div>
+
+<label class="consent">
+
+<input type="checkbox" id="giveawayConsent">
+
+I agree that my email is used only for this prize draw.
+
+</label>
+
+<div
+ class="giveaway-message"
+ id="giveawayMessage"
+ aria-live="polite">
+</div>
+
+</div>
+
+<script>
+
+/* Power Automate connection */
+
+const FLOW_URL =
+"https://0458ee4aa906e0628640d9914f2d48.4c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/22/workflows/081f85ca0e364b168f2de703448706e8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R_qJqC4FXqUkuK5IQu5XNWUeFb-qfhmhuXQEY59lDfw";
+
+/* Learning journey sections */
+
+const sessionNames = {
+ foundations:"Foundations",
+ prepare:"Prepare",
+ brief:"Brief",
+ build:"Build",
+ activate:"Activate",
+ learn:"Learn"
+};
+
+/* Updated Digital Marketing Manager learning path */
+
